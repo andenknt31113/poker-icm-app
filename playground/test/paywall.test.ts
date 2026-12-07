@@ -116,8 +116,10 @@ describe("paywall native offering preload & anonymous impression tracking", () =
     await preloadOfferingPrice();
 
     openPaywall("bounty");
-    // 先読み済みのため初回表示時点で "—" ではなく実価格が入っている
+    // 先読み済みのため初回表示時点で "—" ではなく実価格が価格欄・購入CTAボタンの両方に入っている
     expect(document.querySelector(".paywall-price")?.textContent).toContain("¥1,980");
+    expect(document.querySelector("#paywall-upgrade")?.textContent).toContain("¥1,980");
+    expect(document.querySelector("#paywall-upgrade")?.textContent).toContain("買い切り");
 
     // 非同期の trackCustomPaywallImpression 完了を待つ
     await vi.waitFor(() => {
@@ -162,5 +164,25 @@ describe("paywall native offering preload & anonymous impression tracking", () =
       expect(inAppReviewMock.requestReview).toHaveBeenCalledTimes(1);
     });
     expect(document.querySelector("#paywall-modal")?.classList.contains("hidden")).toBe(true);
+  });
+
+  it("英語UIでは購入CTAに買い切り価格が英語表記され、規約モーダルに英語サマリーが出る", async () => {
+    localStorage.setItem("poker-icm-lang", "en");
+    purchasesMock.configure.mockResolvedValue(undefined);
+    purchasesMock.getOfferings.mockResolvedValue(makeOfferings("$11.99"));
+    purchasesMock.trackCustomPaywallImpression.mockResolvedValue(undefined);
+
+    const { openPaywall, preloadOfferingPrice } = await loadPaywall({ key: "appl_test", native: true });
+    await preloadOfferingPrice();
+    openPaywall("players");
+
+    expect(document.querySelector("#paywall-upgrade")?.textContent).toContain("$11.99");
+    expect(document.querySelector("#paywall-upgrade")?.textContent).toContain("One-Time");
+
+    document.querySelector<HTMLButtonElement>("#paywall-legal-link")?.click();
+    const enSummary = document.querySelector("#legal-modal .legal-en-summary")?.textContent ?? "";
+    expect(enSummary).toContain("Offline");
+    expect(enSummary).toContain("RevenueCat");
+    expect(enSummary).toContain("One-Time Pro");
   });
 });

@@ -7,6 +7,7 @@ export const ja: Record<string, string> = {
   "setup.players.roles": "🎯 自分　⚔️ 相手",
   "setup.players.swap": "自分 ⇄ 相手",
   "setup.players.locked": "{n}人まで無料で編集できます。人数を減らすか、Proで編集を解放できます。例題の分析はそのまま使えます。",
+  "setup.players.lockedCta": "Pro で編集を解放 →",
   "setup.player.stack.aria": "プレイヤー{n}のスタック（BB）",
   "setup.player.position.aria": "プレイヤー{n}のポジション",
   "setup.player.remove.aria": "プレイヤー{n}を削除",
@@ -919,8 +920,10 @@ export const ja: Record<string, string> = {
       `,
 
   // ===== 規約モーダル: EN モード時のみ表示する注記 (guide.ts, Phase B) =====
-  // 規約本文 (legalContent.ts) は日本語のまま。EN モードでは冒頭にこの一文を足す。
-  "legal.enOnlyNote": "The terms below are currently available in Japanese only.",
+  // 規約本文 (legalContent.ts) は日本語のまま。EN モードでは冒頭に英語サマリーと注記を足す。
+  "legal.enOnlyNote": "The full legally binding terms below are currently in Japanese.",
+  "legal.enSummary.title": "Summary (English)",
+  "legal.enSummary.body.html": "<ul><li><strong>Offline &amp; Private:</strong> Your stacks, payouts, bounties, and saved spots stay on your device only.</li><li><strong>Minimal Data:</strong> RevenueCat is used only for Pro purchase status, Restore Purchases, and anonymous, non-identifying paywall impression counts (not linked to you, no ad tracking, no IDFA).</li><li><strong>One-Time Pro:</strong> Non-consumable Apple IAP with no subscription. Use “Restore purchases” anytime; refunds follow Apple’s policy (reportaproblem.apple.com).</li><li><strong>Reference Only:</strong> Study calculator, not real-money gambling. Final table decisions remain your responsibility.</li></ul>",
   "legal.title": "📄 利用規約・プライバシーポリシー",
 
   // ===== ペイウォール (freemium ゲート, paywall.ts) =====
@@ -955,6 +958,7 @@ export const ja: Record<string, string> = {
   "paywall.price": "価格: {price}",
   "paywall.oneTimeNote": "買い切り・月額課金なし（一度の購入でずっと使えます）",
   "paywall.cta.upgrade": "Pro にアップグレード",
+  "paywall.cta.upgradeWithPrice": "買い切り Pro を解放（{price}）",
   "paywall.cta.restore": "購入を復元",
   "paywall.legalLink": "📄 利用規約・プライバシーポリシー",
   "paywall.web.note": "この機能はアプリ版でご利用いただけます。",

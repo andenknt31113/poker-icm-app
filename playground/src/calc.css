@@ -920,3 +920,53 @@ body:not(.no-practice) #onboarding-cta-setup.onboarding-cta-setup {
 .legal-modal {
   z-index: 320;
 }
+
+/* ===== v1.5.5: 5人以上ロック案内 1タップ Pro CTA & EN 規約サマリー ===== */
+#players-lock-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#players-lock-notice[hidden] {
+  display: none;
+}
+.players-lock-upgrade {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, var(--border));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.players-lock-upgrade:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-color: var(--accent);
+}
+.legal-en-summary {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, #111b16);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.legal-en-summary h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.legal-en-summary ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.legal-en-summary li {
+  margin-bottom: 5px;
+}
+.legal-en-summary li:last-child {
+  margin-bottom: 0;
+}

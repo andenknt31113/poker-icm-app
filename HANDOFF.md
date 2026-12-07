@@ -1076,3 +1076,44 @@
 - **残件**:
   - 本人確認後、`feat/v1.5.4-growth-paywall` のコミット・push・PR マージ・`1.5.4 (build 1)` Archive/提出・ASC App Privacy（`Usage Data > Product Interaction`・紐付けなし・トラッキングなし）申告を実施。
   - 本人側で実機 ¥1,980 購入/復元テスト、ASC 売上受取口座確認、今夜 21:00 JST の X クイズ Q7 投稿＆英語圏初投稿を実施。
+
+## 2026-12-06 17:05 JST: App Privacy 公開・`1.5.4(1)` 審査提出 ＆ 11/27 値下げ後の実績確認
+
+- **App Store Connect / 提出**:
+  - ASC Web 画面（アプリのプライバシー）で **「使用状況データ ＞ 製品の操作（`Usage Data > Product Interaction`）」**（用途：アナリティクスのみ / ユーザ関連付け：いいえ / トラッキング：いいえ）を追加して **公開（Publish）** を完了（全3カテゴリ：ユーザID・製品の操作・購入履歴）。
+  - 続けて ASC API で **`1.5.4 (build 1)` を審査提出**（version `d26c1dd4-48aa-4d40-b50e-f41b5ac78d0b` / build `38bb003b-c088-4b09-80a9-5c1d497b1187` / reviewSubmission `bf2712fc-7705-45ca-ab70-9f3b3ac62ecc`、`submittedDate: 2026-12-06T08:05:14.043Z`）。読み戻しで `appStoreState: WAITING_FOR_REVIEW`、`releaseType: AFTER_APPROVAL`（承認後自動公開）を確認。
+  - 現行公開版は `1.5.3 (build 3)`（`READY_FOR_SALE`、2026-11-27 00:48 JST 公開）、`pro_lifetime` は JP ¥1,980 / US $11.99 反映済み、Worker（`/` 200・`/support` 200・`/legal` 200・`/index.html` 410）正常。
+- **11/27 値下げ以降のストア実績（ASC App Analytics 〜12/04 UTC 確定分 ＋ RevenueCat 〜12/06）**:
+  - **ASC App Analytics（11/25〜12/04 の 10 日間）**: インプレッション **740**（累計 2,350 / 直近90日 2,280）、プロダクトページ閲覧 **80**（累計 195 / 直近90日 190）、初回 DL **22**（累計 **61 DL** / 直近90日 59 DL / 11/27 単日 11 DL・閲覧→DL 35.5%）。売上とトレンド（11/05〜12/04）も Poker ICM 55 ユニットで一致。
+  - **RevenueCat（11/25〜12/06 UTC）**: 新規 25 名（うち 11/26 IE 2 名は 1.5.3 審査端末の可能性が高く実質約 23 名。12/05 に PL/HK 各 1 名あり 12/06 時点の累計初回 DL は推定約 63 DL）。課金 `pro_lifetime` は **0 件 / $0**（直近 90 日すべて 0）。
+  - **評価・ASO**: JP ★5.0 / 評価 1 件・文章レビュー 0 件・US 0 件で変化なし。1.5.3 ASO により JP `ポーカー バウンティ` が圏外 → **3 位** へ浮上（`poker icm` #1・`ポーカー チョップ` #1・`ポーカー トーナメント` #4 / US `poker icm` #2・`nash push fold` #3）。
+  - **X（`@5K045`）**: Q6（11/26）が 15,159 views で翌日 11 DL スパイクを生んだ後、11/27 以降は投稿停止。第2弾 X クイズの予約投稿は本人の判断でいったん見送り。
+- **検証**:
+  - ASC API 読み戻しで `1.5.4` `WAITING_FOR_REVIEW` / `AFTER_APPROVAL` を確認。ASC App Privacy 画面で「数秒前に公開済み」「ユーザに関連付けられないデータ：ID・使用状況データ・購入」を確認。コード変更なし（アプリテスト再実行不要）。
+- **残件**:
+  - `1.5.4` の審査承認・自動公開確認（`AFTER_APPROVAL`）。
+  - `1.5.4` 公開から約 2 週間後、RevenueCat の `Paywall Encounter`（匿名ペイウォール表示数・トリガー別内訳）と課金転換を確認して次の一手を判断。
+
+## 2026-12-07 14:43 JST: Global ASO 12ロケール設計 ＆ 1.5.5 課金転換・海外信頼導線の最小改善（feat/v1.5.5-conversion-and-global-aso）
+
+- **1.5.4 審査状況・世界 ASO 実測**:
+  - ASC API で `1.5.4 (build 1)` は引き続き **`WAITING_FOR_REVIEW`**（`AFTER_APPROVAL`、12/06 17:05 JST 提出）を確認。
+  - iTunes Search API 全世界 10 カ国実測と ASC API 読み取りにより、**`primaryLocale: "ja"` の影響で TW (#2) / HK (#1) / DE (#3) / FR (#2) を含む海外約 150 カ国で日本語タイトル（`Poker ICM - ポーカー トーナメント計算`）＆日本語スクショが表示されている問題**、および US / GB で `icm calculator` が圏外（`en-US` サブタイトルに `Calculator` が無く `ICM` が重複、`es-MX` クロスインデックス未登録）・BR / KR で圏外であることを特定。
+- **変更（ブランチ `feat/v1.5.5-conversion-and-global-aso`・最小高 EV のみ）**:
+  - **Global ASO 12 ロケール展開パック (`docs/ASO_1_5_5_GLOBAL.md` / `docs/RELEASE_1_5_5.md` / `artifacts/release-1.5.5/asc/apply-global-aso.mjs`)**:
+    - `primaryLocale` を `ja` → `en-US` へ切り替え、`en-US` サブタイトルを `Calculator, Bounty PKO & Chop`（29/30）へ刷新、`es-MX`（US クロスインデックス）・`en-GB`・`en-AU`・`en-CA`・`pt-BR`・`zh-Hant`・`zh-Hans`・`ko`・`de-DE`・`fr-FR` の 10 ロケールを追加する計 12 ロケール一括適用スクリプトを作成（全 12 ロケールの Apple 文字数上限検証＋ASC `--dry-run` 通過、実適用は `1.5.4` 承認後・本人承認後）。
+  - **アプリ内課金転換・海外信頼導線の最小改善 (`paywall.ts` / `setupPlayers.ts` / `legalModal.ts` / `calc.css` / `locales/{ja,en}.ts`)**:
+    - RevenueCat 価格取得後に購入ボタン文言へ買い切り実価格を明記（`買い切り Pro を解放（¥1,980）` / `Unlock Pro — $11.99 (One-Time)`）。
+    - 5〜9 人例題の編集ロック案内 `#players-lock-notice` に 1 タップ Pro CTA（`#players-lock-upgrade` → `openPaywall("players")`）を追加。
+    - 英語 UI の規約・プライバシーモーダル冒頭に英語サマリー（`.legal-en-summary`）を追加し、言語切替時のペイウォール／規約モーダル再構築漏れも修正（`legalContent.ts`・`public/legal.html`・`legalSync.test.ts` は完全維持）。
+- **検証**:
+  - `npm -w @poker-icm/core run build`: PASS
+  - `npm run typecheck`: PASS
+  - `npm test`: core 124/124、playground 408/408（`paywall.test.ts` に価格付き CTA・英語規約サマリー検証を追加、`i18n-parity` / `legalSync` / `termCopy` 含む）PASS
+  - `npm run build`: PASS
+  - `cd playground && E2E_BROWSER_CHANNEL=chrome npm run e2e`: 全 20 件 PASS（`20-review-improvements.mjs` に `#players-lock-upgrade` CTA・EN 切替後ペイウォール＆英語規約サマリー検証を追加）
+  - 390×844（JP/EN）の QA スクショ 2 枚（`artifacts/release-1.5.5/qa/`）を目視確認。
+  - `apply-global-aso.mjs` dry-run で 12/12 ロケールの文字数上限と ASC 接続を確認（ライブ ASC への書き込みなし）。
+- **残件**:
+  - `1.5.4` の審査承認・自動公開待ち。
+  - 承認後、本人承認のうえ `feat/v1.5.5-conversion-and-global-aso` のバージョン上げ（1.5.5）→ PR マージ → Archive/アップロード → `apply-global-aso.mjs --apply --version=1.5.5` で 12 ロケール＆`primaryLocale: en-US` 適用 → 審査提出。

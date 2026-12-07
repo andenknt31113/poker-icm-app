@@ -5,6 +5,7 @@
 import { MAX_PLAYERS } from "@poker-icm/core";
 import { t as tr } from "./i18n.js";
 import { $ } from "./dom.js";
+import { escapeHtml } from "./html.js";
 import { isPro, FREE_MAX_PLAYERS } from "./entitlement.js";
 import { openPaywall } from "./paywall.js";
 import { recompute } from "./calculator.js";
@@ -110,7 +111,11 @@ export function renderPlayers(): void {
   const lockNotice = document.getElementById("players-lock-notice");
   if (lockNotice) {
     lockNotice.hidden = !locked;
-    lockNotice.textContent = tr("setup.players.locked", { n: FREE_MAX_PLAYERS });
+    if (locked) {
+      lockNotice.innerHTML = `<span>${escapeHtml(tr("setup.players.locked", { n: FREE_MAX_PLAYERS }))}</span> <button type="button" class="players-lock-upgrade" id="players-lock-upgrade">${escapeHtml(tr("setup.players.lockedCta"))}</button>`;
+    } else {
+      lockNotice.innerHTML = "";
+    }
   }
   document.querySelectorAll<HTMLButtonElement>("[data-swap-players]").forEach(button => {
     button.disabled = !players.some(player => player.role === "hero") || !players.some(player => player.role === "villain");
@@ -466,6 +471,11 @@ export function initPlayersUI(): void {
   addPlayerBtn.addEventListener("click", () => {
     if (!isPro() && players.length >= FREE_MAX_PLAYERS) return openPaywall("players");
     addPlayer();
+  });
+  document.getElementById("players-lock-notice")?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("#players-lock-upgrade")) {
+      openPaywall("players");
+    }
   });
   randomizeStacksBtn.addEventListener("click", () => {
     if (!isPro() && players.length > FREE_MAX_PLAYERS) return openPaywall("players");
