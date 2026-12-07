@@ -1117,3 +1117,18 @@
 - **残件**:
   - `1.5.4` の審査承認・自動公開待ち。
   - 承認後、本人承認のうえ `feat/v1.5.5-conversion-and-global-aso` のバージョン上げ（1.5.5）→ PR マージ → Archive/アップロード → `apply-global-aso.mjs --apply --version=1.5.5` で 12 ロケール＆`primaryLocale: en-US` 適用 → 審査提出。
+
+## 2026-12-07 15:51 JST: `1.5.5 (build 1)` PR マージ・Xcode Archive・ASC 先行アップロード (`VALID`) 完了
+
+- **実施（本人承認済み: 「おすすめでいいよ」）**:
+  - `ios/App/App.xcodeproj/project.pbxproj` の `MARKETING_VERSION` を `1.5.5`（`CURRENT_PROJECT_VERSION = 1`）へ上げ、`docs/RELEASE_1_5_5.md` に `1.5.5` 審査メモ（1,680 字）を追記。
+  - 統合 ASC 反映スクリプト `artifacts/release-1.5.5/asc/prepare155.mjs`（gitignored、`--wait-build` / `--prepare` / `--submit` 対応、12 ロケール＆`primaryLocale: en-US` 読み戻し検証付き）を作成。
+  - PR #116 を作成し、GitHub Actions `CI/build (push)`・`CI/build (pull_request)`・`Workers Builds: poker-icm-app` の全 3 件 PASS を確認後、`main`（`0766edb`）へ squash マージ。
+  - 本番 Worker 疎通を確認（`/` 200・`/support` 200・`/legal` 200・`/index.html` 410）。
+  - `npm run cap:sync` → `xcodebuild archive` → `xcodebuild -exportArchive` で **`1.5.5 (build 1)`** を App Store Connect へ先行アップロードし、**`VALID`・`usesNonExemptEncryption: false`** を確認（build id `a96674e4-ec8f-44c0-9cf0-829d0f87b036`）。
+- **ライブ ASC 状態（2026-12-07 15:51 JST）**:
+  - `1.5.4 (build 1)`（version `d26c1dd4-48aa-4d40-b50e-f41b5ac78d0b`）は引き続き `WAITING_FOR_REVIEW`（`AFTER_APPROVAL`、12/06 17:05 JST 提出）。キュー維持のため取り下げず承認待ち。
+  - `1.5.5 (build 1)`（build `a96674e4-ec8f-44c0-9cf0-829d0f87b036`）は ASC 側で `VALID` 待機完了。
+- **残件**:
+  - `1.5.4` が `READY_FOR_SALE` になり次第、`artifacts/release-1.5.5/asc/prepare155.mjs --prepare --submit` を実行して `1.5.5` 作成 → build 添付 → `primaryLocale: en-US` ＋ 12 ロケール反映 → Review Notes 更新 → 読み戻し確認 → 審査提出を完了する（事前承認済み）。
+  - 任意（コード作業ゼロ）: 本人側で `docs/PROMO_EN.md` §2 の戦略スレッドを Reddit `r/poker` / TwoPlusTwo へ投稿。
