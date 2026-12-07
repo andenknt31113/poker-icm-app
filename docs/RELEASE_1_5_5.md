@@ -20,7 +20,20 @@
 
 ## `1.5.4` 承認後のリリース手順（最小ステップ）
 
-1. `1.5.4` の `READY_FOR_SALE` 公開と RevenueCat の `Paywall Encounter` 疎通を確認。
-2. 本ブランチ `feat/v1.5.5-conversion-and-global-aso` で `project.pbxproj` の `MARKETING_VERSION` を `1.5.5`（`CURRENT_PROJECT_VERSION = 1`）へ上げ、PR → CI 通過 → マージ。
-3. `npm run cap:sync` → Xcode Archive → アップロード → ASC に `1.5.5` 作成。
-4. 本人承認のうえ `apply-global-aso.mjs --apply --version=1.5.5` を実行して `primaryLocale` 切替＆12 ロケールを一括適用し、読み戻し確認後に審査提出。
+1. `1.5.4` の `READY_FOR_SALE` 公開を確認。
+2. `1.5.5 (build 1)` のアップロード・`VALID`・`usesNonExemptEncryption: false` を確認（`1.5.4` 審査中でも先行アップロード可能）。
+3. `artifacts/release-1.5.5/asc/prepare155.mjs --prepare --submit` で `1.5.5` 作成 → build 添付 → `primaryLocale: en-US` ＆ 12 ロケール適用 → Review Notes 更新 → 読み戻し検証 → 審査提出を一括実行。
+
+## 審査メモ（App Review Notes — 1.5.5 差し替え案）
+
+App Store Connect の `App Review Information > Notes` にある `What is new in 1.5.4` 以降の節を以下へ置き換える（合計 4,000 字以内を確認）。
+
+```
+What is new in 1.5.5 (minor UI clarity polish and expanded App Store metadata localizations; no changes to calculation model, wagering scope, privacy behavior, or non-consumable purchase type):
+- Clearer one-time Pro pricing on the CTA button: once RevenueCat loads the localized App Store price for non-consumable "pro_lifetime", the upgrade button displays the exact one-time price (e.g., "Unlock Pro — $11.99 (One-Time)" / "買い切り Pro を解放（¥1,980）"), and the paywall/legal modals now rebuild cleanly if the user toggles language.
+- Direct Pro unlock button on 5–9 player examples: added a 1-tap "Unlock 5–9p editing with Pro" button inside the lock notice shown when viewing built-in 5–9 player examples, opening the existing Pro paywall.
+- English Terms & Privacy summary: added a concise English summary box at the top of the in-app Terms & Privacy modal when the app is displayed in English (full Japanese legal text remains accessible below; privacy practices and App Privacy declarations are unchanged from 1.5.4).
+- Global App Store metadata: switched App Store primaryLocale to en-US and added localized store listings (es-MX, en-GB, en-AU, en-CA, pt-BR, zh-Hant, zh-Hans, ko, de-DE, fr-FR); in-app UI remains English (automatic default outside Japan) and Japanese, as noted in localized descriptions.
+
+No changes to age-rating answers ("Gambling: Yes" per earlier Guideline 2.3.6 guidance; "Simulated Gambling: None" — purely an offline math calculator, no playable game or wagering) or App Privacy (Purchase History, User ID, and anonymous Usage Data > Product Interaction via RevenueCat; Not Linked, Tracking: No, no ATT needed). No account or demo credentials required.
+```
