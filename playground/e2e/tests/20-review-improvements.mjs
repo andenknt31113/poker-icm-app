@@ -960,6 +960,16 @@ export default async function testReviewImprovements({ baseURL, createContext })
         throw new Error(`無料 PKO 例題 (ft6Pko) の必要勝率が 34.7% になっていません: "${reqPko}"`);
       }
 
+      // 5人以上ロック案内内の 1タップ Pro CTA から players トリガーのペイウォールが開く
+      await page.waitForSelector("#players-lock-upgrade", { state: "visible" });
+      await page.click("#players-lock-upgrade");
+      await page.waitForSelector("#paywall-modal:not(.hidden)", { state: "visible" });
+      const playersPwTitle = (await page.locator("#paywall-title").innerText()).trim();
+      if (!playersPwTitle.includes("5〜9人")) {
+        throw new Error(`players ロック案内 CTA のペイウォール見出しが不適切: "${playersPwTitle}"`);
+      }
+      await page.click("#paywall-close");
+
       // バウンティ折りたたみ内に例題プレビューと readonly 入力欄があり、タップで bounty ペイウォールが開く
       const bountySummary = (await page.locator("#bounty-summary").innerText()).trim();
       if (!bountySummary.includes("PKO") || !bountySummary.includes("例題")) {
@@ -1030,6 +1040,17 @@ export default async function testReviewImprovements({ baseURL, createContext })
       }
       await page.click("#lang-toggle");
       await page.waitForFunction(() => document.documentElement.lang === "en");
+      // 英語へ切替後もペイウォールと規約モーダルが英語で再構築され、英語サマリーが出る
+      await page.click("#header-pro-btn");
+      await page.waitForSelector("#paywall-modal:not(.hidden)", { state: "visible" });
+      const enPwTitle = (await page.locator("#paywall-title").innerText()).trim();
+      if (!enPwTitle.includes("Unlock")) {
+        throw new Error(`EN 切替後のペイウォールが英語になっていません: "${enPwTitle}"`);
+      }
+      await page.click("#paywall-legal-link");
+      await page.waitForSelector("#legal-modal .legal-en-summary", { state: "visible" });
+      await page.click("#legal-modal-close");
+      await page.click("#paywall-close");
       for (const width of [320, 390]) {
         await page.setViewportSize({ width, height: 844 });
         if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) {

@@ -13,7 +13,7 @@
 //     openPaywall(trigger) 時に Purchases.trackCustomPaywallImpression で匿名表示計測を送る。
 //
 // 重要: このモジュールは @revenuecat/purchases-capacitor を静的 import しない。
-import { t } from "./i18n.js";
+import { t, getLang, type Lang } from "./i18n.js";
 import { isCapacitorNative } from "./capacitorEnv.js";
 import { isIapConfigured } from "./iapConfig.js";
 import { applyRevenueCatCustomerInfo, ensurePurchasesConfigured } from "./entitlement.js";
@@ -32,6 +32,7 @@ type PurchasesOffering = import("@revenuecat/purchases-capacitor").PurchasesOffe
 type PurchasesPackage = import("@revenuecat/purchases-capacitor").PurchasesPackage;
 
 let paywallEl: HTMLDivElement | null = null;
+let paywallLang: Lang | null = null;
 // 表示中の offering と Pro パッケージ (価格先読み & 購入対象 & 匿名表示計測の文脈に使う)。
 let cachedOffering: PurchasesOffering | null = null;
 let cachedProPackage: PurchasesPackage | null = null;
@@ -93,7 +94,10 @@ function updatePaywallContext(modal: HTMLDivElement, trigger: PaywallTrigger): v
 }
 
 function ensurePaywallModal(): HTMLDivElement {
-  if (paywallEl && paywallEl.isConnected) return paywallEl;
+  const lang = getLang();
+  if (paywallEl && paywallEl.isConnected && paywallLang === lang) return paywallEl;
+  paywallEl?.remove();
+  paywallLang = lang;
   const modal = document.createElement("div");
   modal.id = "paywall-modal";
   modal.className = "guide-modal paywall-modal hidden";
@@ -101,10 +105,13 @@ function ensurePaywallModal(): HTMLDivElement {
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-labelledby", "paywall-title");
 
+  const upgradeLabel = cachedPriceString
+    ? t("paywall.cta.upgradeWithPrice", { price: cachedPriceString })
+    : t("paywall.cta.upgrade");
   const actionsHtml = isCapacitorNative()
     ? `
         <div class="paywall-actions">
-          <button type="button" class="solve-btn" id="paywall-upgrade">${t("paywall.cta.upgrade")}</button>
+          <button type="button" class="solve-btn" id="paywall-upgrade">${upgradeLabel}</button>
           <button type="button" class="paywall-restore" id="paywall-restore">${t("paywall.cta.restore")}</button>
         </div>`
     : `
@@ -186,10 +193,17 @@ function closePaywall(completedPurchaseOrRestore = false): void {
   if (!completedPurchaseOrRestore) notePaywallDismissedForReview();
 }
 
-/** 表示中モーダルの価格表示を差し替える。 */
+/** 表示中モーダルの価格表示と購入ボタン文言を差し替える。 */
 function setPriceText(price: string): void {
   const el = paywallEl?.querySelector(".paywall-price");
   if (el) el.textContent = t("paywall.price", { price });
+  const btn = paywallEl?.querySelector<HTMLButtonElement>("#paywall-upgrade");
+  if (btn) {
+    btn.textContent =
+      price && price !== PRICE_PLACEHOLDER
+        ? t("paywall.cta.upgradeWithPrice", { price })
+        : t("paywall.cta.upgrade");
+  }
 }
 
 /** offerings から Pro パッケージ (lifetime 優先、無ければ先頭) を選ぶ。 */

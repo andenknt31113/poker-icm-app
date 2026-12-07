@@ -14,6 +14,7 @@ export const en: Record<string, string> = {
   "setup.players.roles": "🎯 You　⚔️ Villain",
   "setup.players.swap": "⇄ Swap roles",
   "setup.players.locked": "Edit up to {n} players for free. Remove players or unlock Pro to edit this spot. You can still analyze the example.",
+  "setup.players.lockedCta": "Unlock 5–9p editing with Pro →",
   "setup.player.stack.aria": "Player {n} stack in BB",
   "setup.player.position.aria": "Player {n} position",
   "setup.player.remove.aria": "Remove player {n}",
@@ -929,7 +930,9 @@ export const en: Record<string, string> = {
       `,
 
   // ===== 規約モーダル: EN モード時のみ表示する注記 (guide.ts, Phase B) =====
-  "legal.enOnlyNote": "The terms below are currently available in Japanese only.",
+  "legal.enOnlyNote": "The full legally binding terms below are currently in Japanese.",
+  "legal.enSummary.title": "Summary (English)",
+  "legal.enSummary.body.html": "<ul><li><strong>Offline &amp; Private:</strong> Your stacks, payouts, bounties, and saved spots stay on your device only.</li><li><strong>Minimal Data:</strong> RevenueCat is used only for Pro purchase status, Restore Purchases, and anonymous, non-identifying paywall impression counts (not linked to you, no ad tracking, no IDFA).</li><li><strong>One-Time Pro:</strong> Non-consumable Apple IAP with no subscription. Use “Restore purchases” anytime; refunds follow Apple’s policy (reportaproblem.apple.com).</li><li><strong>Reference Only:</strong> Study calculator, not real-money gambling. Final table decisions remain your responsibility.</li></ul>",
   "legal.title": "📄 Terms & Privacy Policy",
 
   // ===== ペイウォール (freemium ゲート, paywall.ts) =====
@@ -964,6 +967,7 @@ export const en: Record<string, string> = {
   "paywall.price": "Price: {price}",
   "paywall.oneTimeNote": "One-time purchase · No subscription (yours forever)",
   "paywall.cta.upgrade": "Upgrade to Pro",
+  "paywall.cta.upgradeWithPrice": "Unlock Pro — {price} (One-Time)",
   "paywall.cta.restore": "Restore purchases",
   "paywall.legalLink": "📄 Terms & Privacy Policy",
   "paywall.web.note": "This feature is available in the app version.",
