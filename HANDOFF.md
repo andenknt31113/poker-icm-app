@@ -1132,3 +1132,21 @@
 - **残件**:
   - `1.5.4` が `READY_FOR_SALE` になり次第、`artifacts/release-1.5.5/asc/prepare155.mjs --prepare --submit` を実行して `1.5.5` 作成 → build 添付 → `primaryLocale: en-US` ＋ 12 ロケール反映 → Review Notes 更新 → 読み戻し確認 → 審査提出を完了する（事前承認済み）。
   - 任意（コード作業ゼロ）: 本人側で `docs/PROMO_EN.md` §2 の戦略スレッドを Reddit `r/poker` / TwoPlusTwo へ投稿。
+
+## 2026-12-08 12:46 JST: `1.5.4` 承認・公開（`READY_FOR_SALE`）確認 ＆ `1.5.5 (build 1)` Global ASO 12ロケール反映・審査提出完了
+
+- **1.5.4 公開確認**:
+  - ASC API 定期監視にて **`1.5.4 (build 1)`**（version `d26c1dd4-48aa-4d40-b50e-f41b5ac78d0b`）が **`READY_FOR_SALE`**（承認・自動公開）になったことを確認。
+- **1.5.5 (build 1) Global ASO 反映＆審査提出（事前承認済み）**:
+  - `artifacts/release-1.5.5/asc/prepare155.mjs --prepare` 実行時、新規 7 ロケールの説明文内の `BF < 1.0` の `<` が ASC の HTML マークアップ検証（HTTP 409）に抵触したため、全 7 ロケールを自然な各言語表現へ修正＋`apply-global-aso.mjs` に `<`/`>` 禁止バリデーションを追加して再実行・全件成功。
+  - 反映・提出結果（`artifacts/release-1.5.5/asc/ids155.json`・API 読み戻し確認済み）：
+    - `primaryLocale`: `ja` → **`en-US`**
+    - `version`: `1.5.5`（id `13749cee-ac4a-4739-a06f-eaf1bfa4d714`、`releaseType: AFTER_APPROVAL`）
+    - `build`: `1.5.5 (1)`（id `a96674e4-ec8f-44c0-9cf0-829d0f87b036`、`VALID`、`usesNonExemptEncryption: false`、`main` `0766edb`）
+    - `localizations`: 全 **12 ロケール**（`en-US`, `ja`, `es-MX`, `en-GB`, `en-AU`, `en-CA`, `pt-BR`, `zh-Hant`, `zh-Hans`, `ko`, `de-DE`, `fr-FR`）の `appStoreVersionLocalizations` ＋ `appInfoLocalizations`（`ed8bd965-6bb2-4d10-b289-0ede69cbc120`）を更新。`en-US`・`ja` のスクショ計 24 枚継承も確認。
+    - `reviewDetail`: `3a71672c-a292-4e44-ac7e-1fad7a06667b`（notes 2,556 字）
+    - `reviewSubmission`: `eec00cf6-4da1-44ee-b675-d461f05ef6a5`（`WAITING_FOR_REVIEW`、`submittedDate: 2026-12-08T03:46:11.035Z`）
+- **残件**:
+  - `1.5.5 (build 1)` の審査承認・自動公開待ち（`AFTER_APPROVAL`）。
+  - 公開から 1〜2 週間後、RevenueCat の `Paywall Encounter`（1.5.4 導入）および ASC App Analytics の海外インプレッション・DL・課金推移を確認。
+  - 任意（コード作業ゼロ）: 本人側で `docs/PROMO_EN.md` §2 の戦略スレッドを Reddit `r/poker` / TwoPlusTwo へ投稿。
