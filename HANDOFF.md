@@ -1150,3 +1150,21 @@
   - `1.5.5 (build 1)` の審査承認・自動公開待ち（`AFTER_APPROVAL`）。
   - 公開から 1〜2 週間後、RevenueCat の `Paywall Encounter`（1.5.4 導入）および ASC App Analytics の海外インプレッション・DL・課金推移を確認。
   - 任意（コード作業ゼロ）: 本人側で `docs/PROMO_EN.md` §2 の戦略スレッドを Reddit `r/poker` / TwoPlusTwo へ投稿。
+
+## 2026-12-11 17:55 JST: `1.5.5` 公開確認・11/27 値下げ＆12 ロケール ASO 実測答え合わせ・BR/KR 非配信判明
+
+- **`1.5.5 (build 1)` 公開確認（ASC API ＋ iTunes Lookup 実測）**:
+  - `1.5.5 (build 1)`（version `13749cee-ac4a-4739-a06f-eaf1bfa4d714` / reviewSubmission `eec00cf6-4da1-44ee-b675-d461f05ef6a5` `COMPLETE`）は **2026-12-08 19:55 JST（`2026-12-08T10:55:40Z`）に審査承認・自動公開（`READY_FOR_SALE`）済み**（提出 12:46 JST から約 7 時間）。
+  - `primaryLocale: en-US` および全 12 ロケールが `READY_FOR_SALE` 反映済み。iTunes Lookup 14 カ国実測で `US / JP / GB / AU / CA / MX / TW / HK / DE / FR / NL / PL` の 12 カ国で `v1.5.5`＋各国語タイトル切替（NL/PL の日本語フォールバック解消含む）を確認。IAP `pro_lifetime` (`6793358923`) `APPROVED`、Worker（`/` 200・`/support` 200・`/legal` 200・`/index.html` 410）正常。評価は JP ★5.0 / 1 件・文章レビュー 0 件・US 0 件で変化なし。
+  - **【重要発見】BR（ブラジル）・KR（韓国）は App Store で非配信（`NOT FOUND`）**: ASC `appAvailabilityV2` / `territoryAvailabilities` 確認により、`ageRatingDeclaration.gambling = true`（1.0 審査時の Guideline 2.3.6 対応）の影響で全 175 地域中 10 地域が自動ブロックされていることが確定（`BRA`: `BRAZIL_GAMBLING_NOT_VERIFIED`、`KOR` 他 8 地域: `CANNOT_SELL_GAMBLING`）。
+- **値下げ（11/27）＋12 ロケール ASO（12/08 公開）後の実測（RevenueCat ダッシュボード ＋ iTunes Search API 実測）**:
+  - **課金**: `pro_lifetime`（JP ¥1,980 / US $11.99）は依然 **0 件 / $0**（累計 135 顧客・直近 28 日新規 101 名・アクティブ 103 名。うち 12/06 時点の ASC 累計初回 DL 61 との差は Apple 審査端末や再インストール等を含む）。
+  - **新規ユーザー推移（審査端末分離）**: 11/28〜12/05（X 投稿停止後）は 8 日間で 7 名（日平均 0.88 名：JP 3 / US 1 / GB 1 / PL 1 / HK 1）。12/06 (1 名) と 12/08 (3 名) の計 4 名はタイムスタンプ・`storefront: USA`・バージョン一致から **全員 Apple 審査端末**。`1.5.5` 公開後（12/08 19:55 JST〜12/11 17:50 JST）の一般新規は **12/09 夜の JP 2 名のみ（海外 0 名）**。12/04〜12/10 の既存リピーター（JP 3 / US 1 / HK 1）は全員まだ `v1.5.3` のまま。
+  - **Paywall 計測（`trackCustomPaywallImpression`）**: Apple 審査端末 4 台で `Paywall Encounter (1 day)` **4 / 4 (100%)** を記録し本番計測稼働を実測確認。一方 `1.5.5` 公開後の実ユーザーは **0 / 2 (0%)** でペイウォールに未到達。
+  - **Global ASO 検索順位（12/07 → 12/11）**: `TW / DE / FR / HK / MX / GB` の `poker icm` がすべて **#1**（TW #2→#1、DE #3→#1、FR #2→#1）、`US "icm chop"` 圏外→**#7**、`US "nash push fold"` #3→**#2**、`JP "ポーカー トーナメント"` #4→**#2** へ上昇。一方 `US / GB / AU / CA "icm calculator"` は依然圏外（評価 0 件＋ビッグワード競合）。
+  - **未確認範囲**: ASC App Analytics（インプレッション・ページ閲覧数・ASC 初回 DL）は API キー 403（権限なし）かつ ASC Web が Apple 2FA 要求のため今回未取得。X `@5K045` は 11/26 Q6（15,170 views）以降 Poker ICM 投稿停止中（12/01 固定ポストは OFC Optimizer へ切替済み）を確認。
+- **検証**: ASC API・iTunes Lookup/Search API・RevenueCat ダッシュボード・Cloudflare Worker 疎通による読み取り確認のみ（アプリコード・外部公開設定・価格の変更なし）。
+- **残件**:
+  - 流入母数づくり（`docs/PROMO_EN.md` §2 の Reddit `r/poker` / TwoPlusTwo 初投稿、`docs/PROMO_X_QUIZ_PACK_2.md` の Pro 領域特化クイズ再開・固定/プロフィール整備）。
+  - 必要なら本人 2FA ログインで ASC App Analytics の 12/05〜12/10 インプレッション・閲覧・DL 転換を確認。
+  - 本人判断事項: ①無料枠とペイウォール到達設計の見直し要否（母数が 20〜30 名溜まってから判断するか先に手を打つか）、②ブラジル（`BRAZIL_GAMBLING_NOT_VERIFIED`）および `gambling` 申告の扱い、③価格/課金設計の再検証（現状 n=0 のため値下げ効果は未判定）。
